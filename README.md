@@ -429,3 +429,21 @@ for (w,) in api.S.search("word lang=qca cf=ʿšr", silent="deep"):
 The pinned 2024-07-05 CC0 export includes 305 CDL editions. EA 24
 (P271214) is catalogue-only. Query `word lang=xhu` for actual Hurrian
 occurrences. This command uses local files even when a newer export exists.
+
+### AEMW Ugarit
+
+The 2024-11-25 snapshot matches all 1,907 edition files in the
+[official archive](https://oracc.museum.upenn.edu/json/aemw-ugarit.zip)
+(SHA-256 `0f9e4bdd15d6dc841bf9762e721c8cde3bed36c8b96a447262dbf48b1d7a50aa`).
+The seven named files are empty in both sources. A changed set stops the build.
+
+```bash
+python -m oracc_tf build-project --project aemw/ugarit --source-dir data/aemw/ugarit \
+  --output builds/ugarit --exclude-empty P347842 --exclude-empty P347863 \
+  --exclude-empty P503282 --exclude-empty P503285 --exclude-empty P503286 \
+  --exclude-empty P503524 --exclude-empty P503848
+```
+
+Use the Amarna Python example with `builds/ugarit` and query
+`word lang=xhu`, `word lang=hit` or `word lang=uga-040`.
+These tags describe individual occurrences, not the language of the entire text.

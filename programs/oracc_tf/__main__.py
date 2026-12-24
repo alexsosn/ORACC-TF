@@ -138,8 +138,11 @@ def _prepare_local_app(args: argparse.Namespace) -> int:
 
 def _build_project(args: argparse.Namespace) -> int:
     report = project.build_project(
-        args.output, source_dir=args.source_dir, project=args.project
+        args.output, source_dir=args.source_dir, project=args.project,
+        exclude_empty=tuple(args.exclude_empty),
     )
+    for hazard in report.source_hazards or ():
+        print(f"Excluded zero-byte member: {hazard.relative_path}", file=sys.stderr)
     print(
         f"Built {args.project}: {report.documents} documents, "
         f"{report.words} words, {report.semantic_signs} source signs at {args.output}"
@@ -193,6 +196,8 @@ def main(argv: list[str] | None = None) -> int:
         "build-project",
         help="Convert a complete local ORACC CDL export (first validation: AEMW/Amarna).",
     )
+    native.add_argument("--exclude-empty", action="append", default=[],
+                        help="Exact ID of a known zero-byte member. Repeat for each gap.")
     native.add_argument("--project", required=True, help="Exact ORACC project ID.")
     native.add_argument("--source-dir", required=True, help="Directory containing corpus.json, catalogue.json and corpusjson/.")
     native.add_argument("--output", required=True, help="New/empty TF destination.")

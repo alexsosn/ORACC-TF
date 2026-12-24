@@ -448,6 +448,33 @@ Use the Amarna Python example with `builds/ugarit` and query
 `word lang=xhu`, `word lang=hit` or `word lang=uga-040`.
 These tags describe individual occurrences, not the language of the entire text.
 
+#### Alphabetic cuneiform display
+
+In exports containing words with a language tag ending in `-040`, the
+default format and `text-orig-unicode` render the source fragment (`frag`,
+falling back to `form`) with the [ORACC alphabet](https://oracc.museum.upenn.edu/doc/help/languages/ugaritic/index.html).
+For example, `⸢m⸣[lk]` reads `⸢𐎎⸣[𐎍𐎋]`. Use a font with the Ugaritic block
+(e.g. Noto Sans Ugaritic). Unresolved spellings, lacunae, numbers and
+editorial marks remain visible. Bare vowels and bare aleph are not silently
+expanded to ORACC digraphs. Spaces separate words without claiming a divider.
+
+```python
+from pathlib import Path
+from oracc_tf.corpus import load_tf
+
+api = load_tf(Path("builds/ugarit"))
+w, = next(iter(api.S.search("word lang=uga-040 form=mrzḥ", silent="deep")))
+line, = api.E.word_line.f(w)
+print(api.F.frag.v(w), api.F.ugaritic.v(w))
+print(api.T.text(line, fmt="text-orig-unicode", descend=True))
+```
+
+The word feature `ugaritic` contains only derived alphabetic readings.
+`unicode_display` also includes the source Unicode of syllabic words for
+mixed passages. `text-source-full` retains the sign-only rendering and
+`text-trans-full` the original forms. Empty technical slots remain empty.
+No CUC data is imported.
+
 ### DCCLT Ebla
 
 The [CC0 JSON archive](https://oracc.museum.upenn.edu/json/dcclt-ebla.zip)

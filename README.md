@@ -460,3 +460,27 @@ and `word lang=akk-x-earakk`. No equivalence or Eblaite tag is inferred.
 python -m oracc_tf build-project --project dcclt/ebla --source-dir data/dcclt/ebla \
   --output builds/ebla $(sed 's/^/--exclude-empty /' data/dcclt/ebla-empty.txt)
 ```
+
+### TCMA
+
+Run the eight-edition pilot (Emar, Nuzi, Ugarit) or join all 29 sites.
+The local Nineveh export has an empty P393862. The default full build
+reports this gap. To include it, supply the whole verified 2026-09-26
+Nineveh export, with the same 16 members, as shown below. This leaves
+the checked-in snapshot untouched.
+
+```bash
+python -m oracc_tf build-tcma --source-dir data/tcma --pilot --output builds/pilot
+mkdir -p builds/source
+curl -fSL https://oracc.museum.upenn.edu/json/tcma-nineveh.zip -o builds/source/tcma-nineveh.zip &&
+echo '16fd132d0d612e964fc1a9686ff5f2cc6a4b8999f40938411b588a6cb7280bfc  builds/source/tcma-nineveh.zip' | shasum -a 256 -c - &&
+bash scripts/extract_archives.sh builds/source &&
+python -m oracc_tf build-tcma --source-dir data/tcma --nineveh-dir builds/source/tcma/nineveh --output builds/tcma
+```
+
+Search `word lang=akk-x-midass` with the Python example above and cite
+the site-qualified `document_key` and `source_id`. Inspect the document's
+`source_markers_json` for field and cell boundaries in CDL order.
+These inline markers do not start a new line. For all four projects
+use `word` for occurrence counts and exclude `synthetic=1` from sign counts.
+Many Ugaritic words have a transliteration without source GDL signs.

@@ -38,6 +38,12 @@ def build_project(
 ) -> corpus.CorpusBuildReport:
     """Build all editions named by a local corpus.json, without silent skips."""
     root = Path(source_dir).expanduser().resolve(strict=True)
+    output = _destination(root, out_dir)
+    export = _export(root, project, exclude_empty)
+    return _write(output, project, [export])
+
+
+def _destination(root, out_dir):
     requested_output = Path(out_dir).expanduser()
     if requested_output.is_symlink():
         raise ProjectSourceError("TF output must not be a symbolic link")
@@ -49,6 +55,10 @@ def build_project(
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ProjectSourceError(f"TF output must be a new or empty directory: {output}")
 
+    return output
+
+
+def _export(root, project, exclude_empty):
     manifest = _read_json(root / "corpus.json")
     if manifest.get("type") != "corpus" or manifest.get("project") != project:
         raise ProjectSourceError(f"Expected corpus manifest for project {project!r}")
@@ -113,6 +123,51 @@ def build_project(
                 raise ProjectSourceError(f"{path.name}: {exc}") from exc
             yield loader.Edition(project, text_id, path, doc, count)
 
+    return index.records, editions(), len(sources), hazards
+
+
+_PILOT = ("ugarit", "emar", "nuzi")
+_SITES = tuple("""ali1 amarna assur barri bazmusian billa brak chuera emar
+fekheriye giricano hana haradum hatti kalhu kartn kulishinas laws miscellaneous
+nineveh nippur nuzi qitar rimah suri taban tsa1 tsh1 ugarit""".split())
+
+
+def build_tcma(out_dir, *, source_dir, pilot=False, nineveh_dir=None):
+    """Join site-qualified editions. A replacement Nineveh export must be complete."""
+    root = Path(source_dir).expanduser().resolve(strict=True)
+    output = _destination(root, out_dir)
+    if pilot and nineveh_dir is not None:
+        raise ProjectSourceError("Nineveh is outside the TCMA pilot")
+    exports = []
+    for site in _PILOT if pilot else _SITES:
+        path = root / site
+        exclusions = ()
+        if site == "nineveh":
+            if nineveh_dir is None:
+                exclusions = ("P393862",)
+            else:
+                path = Path(nineveh_dir).expanduser().resolve(strict=True)
+                _destination(path, out_dir)
+                old = _read_json(root / site / "corpus.json")
+                new = _read_json(path / "corpus.json")
+                if old.get("members") != new.get("members"):
+                    raise ProjectSourceError("Nineveh membership changed")
+        if path.is_symlink() or not path.is_dir():
+            raise ProjectSourceError(f"Missing regular TCMA site: {site}")
+        exports.append(_export(path, f"tcma/{site}", exclusions))
+    return _write(output, "tcma", exports)
+
+
+def _write(output, project, exports):
+    records = {}
+    hazards = []
+    expected = 0
+    for catalogue, _, count, gaps in exports:
+        records.update(catalogue)
+        hazards.extend(gaps)
+        expected += count
+    index = metadata.MetadataIndex(records)
+    editions = (edition for _, stream, _, _ in exports for edition in stream)
     # Stage on the destination filesystem. A rejected source must not leave
     # apparently complete TF features at the requested destination.
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -120,7 +175,7 @@ def build_project(
         stage = Path(temp) / "tf"
         report = corpus.build_tf(
             stage,
-            editions=editions(),
+            editions=editions,
             metadata_index=index,
             dataset_title=f"ORACC-TF {project}",
             preserve_source_word=True,
@@ -128,7 +183,7 @@ def build_project(
             preserve_source_markers=True,
         )
         if (
-            report.documents != len(sources)
+            report.documents != expected
             or report.sign_word_membership_errors
             or report.word_line_membership_errors
             or report.section_path_errors
@@ -140,8 +195,8 @@ def build_project(
         stage.rename(output)
     return replace(
         report,
-        source_members=len(members),
-        readable_source_members=len(sources),
+        source_members=expected + len(hazards),
+        readable_source_members=expected,
         unreadable_source_members=len(hazards),
         source_hazards=tuple(hazards),
     )

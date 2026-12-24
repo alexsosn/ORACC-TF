@@ -26,3 +26,14 @@ def test_ugarit_only_explicit_empty_files_may_be_excluded(tmp_path):
     assert report.source_hazards[0].path.name == empty+".json"
     api = corpus.load_tf(out)
     assert [api.F.text_id.v(n) for n in api.F.otype.s("document")] == [good]
+
+
+def test_damage_bracket_in_sig_normalization_is_literal():
+    from oracc_tf.lexemes import parse_sig, LexemeError
+    sig = "@aemw/ugarit%akk-x-mbperi:ta-aq-te-ba-aš-šu₂=qabû[say//say]V'V$taqtebâššu["
+    for marker in "[]":
+        parsed, = parse_sig(sig[:-1]+marker)
+        assert parsed.cf == "qabû"
+        assert parsed.norm == "taqtebâššu"+marker
+    with pytest.raises(LexemeError):
+        parse_sig(sig.replace("say]", "say"))

@@ -33,7 +33,8 @@ def _read_json(path: Path) -> dict:
 
 
 def build_project(
-    out_dir: Path | str, *, source_dir: Path | str, project: str
+    out_dir: Path | str, *, source_dir: Path | str, project: str,
+    exclude_empty: tuple[str, ...] = (),
 ) -> corpus.CorpusBuildReport:
     """Build all editions named by a local corpus.json, without silent skips."""
     root = Path(source_dir).expanduser().resolve(strict=True)
@@ -75,6 +76,20 @@ def build_project(
     extras = {p.name for p in data.glob("*.json")} - {p.name for p in sources.values()}
     if extras:
         raise ProjectSourceError(f"Unlisted corpusjson members: {', '.join(sorted(extras))}")
+
+    empty = {k for k, path in sources.items() if not path.stat().st_size}
+    if empty != set(exclude_empty) or len(empty) != len(exclude_empty):
+        raise ProjectSourceError(
+            f"Expected explicit exclusions for exactly these zero-byte members: {sorted(empty)}"
+        )
+    if empty == set(sources):
+        raise ProjectSourceError("No readable editions")
+    hazards = []
+    for key in sorted(empty):
+        observed = loader.observe_source(sources.pop(key), data=root.parent.parent)
+        if not isinstance(observed, loader.SourceHazard) or observed.kind != "empty-file":
+            raise ProjectSourceError(f"Excluded member changed: {key}")
+        hazards.append(replace(observed, subproject=project, relative_path=f"{project}/{members[key]}"))
 
     catalogue = _read_json(root / "catalogue.json")
     index = metadata.MetadataIndex(metadata.index_catalogue(project, catalogue))
@@ -125,8 +140,8 @@ def build_project(
         stage.rename(output)
     return replace(
         report,
-        source_members=len(sources),
+        source_members=len(members),
         readable_source_members=len(sources),
-        unreadable_source_members=0,
-        source_hazards=(),
+        unreadable_source_members=len(hazards),
+        source_hazards=tuple(hazards),
     )

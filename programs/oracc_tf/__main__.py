@@ -201,6 +201,11 @@ def main(argv: list[str] | None = None) -> int:
     native.add_argument("--project", required=True, help="Exact ORACC project ID.")
     native.add_argument("--source-dir", required=True, help="Directory containing corpus.json, catalogue.json and corpusjson/.")
     native.add_argument("--output", required=True, help="New/empty TF destination.")
+    tcma = commands.add_parser("build-tcma", help="Join the TCMA site exports.")
+    tcma.add_argument("--source-dir", required=True)
+    tcma.add_argument("--output", required=True)
+    tcma.add_argument("--pilot", action="store_true")
+    tcma.add_argument("--nineveh-dir", help="Complete replacement export of the same 16 members.")
     preview = commands.add_parser(
         "prepare-local-app",
         help="Prepare a local (unpublished) native ORACC Text-Fabric browser app.",
@@ -216,6 +221,13 @@ def main(argv: list[str] | None = None) -> int:
             return _build_etcsri(args)
         if args.command == "build-ninmed":
             return _build_ninmed(args)
+        if args.command == "build-tcma":
+            report = project.build_tcma(args.output, source_dir=args.source_dir,
+                                        pilot=args.pilot, nineveh_dir=args.nineveh_dir)
+            for gap in report.source_hazards or ():
+                print(f"Excluded zero-byte member: {gap.relative_path}", file=sys.stderr)
+            print(report.report())
+            return 0
         if args.command == "build-project":
             return _build_project(args)
     except (ValueError, OSError, corpus.CorpusBuildError, etcsri.ETCSRISourceError) as exc:

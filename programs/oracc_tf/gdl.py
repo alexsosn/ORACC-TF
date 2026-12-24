@@ -180,11 +180,11 @@ def classify_tree(
     # avoids a Python call-stack frame for every nested GDL grouping. Keeping
     # the iterators (rather than flattening the tree) preserves source preorder
     # and the original generator's validation timing.
-    frames: list[tuple[Iterator, str, bool, bool]] = [
-        (iter(enumerate(entries)), word_id, False, True)
+    frames: list[tuple[Iterator, str, bool, bool, object]] = [
+        (iter(enumerate(entries)), word_id, False, True, None)
     ]
     while frames:
-        siblings, parent_path, suppressed, is_root = frames[-1]
+        siblings, parent_path, suppressed, is_root, number = frames[-1]
         try:
             if is_root:
                 index, obj = next(siblings)
@@ -203,10 +203,16 @@ def classify_tree(
                 f"{src_path}: GDL item is {type(obj).__name__}, expected object"
             )
 
-        disposition = (
-            _suppressed_disposition(obj, src_path)
-            if suppressed else _normal_disposition(obj, src_path)
-        )
+        # A diszless number may repeat its spelling below the sign-bearing
+        # parent (Nineveh P282465.5.2). Keep that rendering inside the slot.
+        if (suppressed and isinstance(number, str) and number.isdecimal()
+                and key == "group" and obj == {"t": number}):
+            disposition = Disposition.RENDERING
+        else:
+            disposition = (
+                _suppressed_disposition(obj, src_path)
+                if suppressed else _normal_disposition(obj, src_path)
+            )
         yield ClassifiedGDL(
             disposition=disposition, value=obj, src_path=src_path
         )
@@ -219,6 +225,7 @@ def classify_tree(
             src_path,
             suppressed or disposition == Disposition.SLOT,
             False,
+            obj.get("form") if obj.get("gg") == "diszless" else None,
         ))
 
 

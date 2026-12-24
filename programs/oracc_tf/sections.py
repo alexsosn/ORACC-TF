@@ -31,7 +31,8 @@ from . import loader, paths
 
 CHUNK_TYPES = frozenset({"text", "discourse", "sentence", "phrase"})
 MARKER_TYPES = frozenset({
-    "object", "surface", "column", "line-start", "nonw", "nonx"
+    "object", "surface", "column", "line-start", "nonw", "nonx",
+    "field-start", "field-end", "cell-start", "cell-end",
 })
 
 
@@ -473,7 +474,7 @@ def walk_document(doc: Mapping[str, object]) -> SectionWalk:
                 new_line(
                     label=label, ref=ref, at=where, source_order=source_order
                 )
-            # nonw/nonx are textual markers, not section transitions.
+            # Inline fields and cells stay in source_markers_json within the current line.
             return None, None
 
         if kind == "l":

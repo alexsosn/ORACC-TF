@@ -447,3 +447,16 @@ python -m oracc_tf build-project --project aemw/ugarit --source-dir data/aemw/ug
 Use the Amarna Python example with `builds/ugarit` and query
 `word lang=xhu`, `word lang=hit` or `word lang=uga-040`.
 These tags describe individual occurrences, not the language of the entire text.
+
+### DCCLT Ebla
+
+The [CC0 JSON archive](https://oracc.museum.upenn.edu/json/dcclt-ebla.zip)
+of 2024-08-19 has SHA-256 `a1122bc11e7bdf290fbe620e8a995261d7d1442c9211a7b2848fb24ff34ed785`.
+109 of 156 members have CDL. The 47 empty files include P245176.
+In P241398, inspect the source line order and columns for `word lang=sux`
+and `word lang=akk-x-earakk`. No equivalence or Eblaite tag is inferred.
+
+```bash
+python -m oracc_tf build-project --project dcclt/ebla --source-dir data/dcclt/ebla \
+  --output builds/ebla $(sed 's/^/--exclude-empty /' data/dcclt/ebla-empty.txt)
+```

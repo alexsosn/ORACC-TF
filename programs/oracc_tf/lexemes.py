@@ -256,7 +256,15 @@ def parse_sig(sig: str | None) -> tuple[SignatureAnalysis, ...]:
         return ()
 
     analyses: list[SignatureAnalysis] = []
-    for raw in _split_top_level(sig, "&&"):
+    # In single analyses a trailing damage bracket belongs to the literal
+    # normalization after $, e.g. AEMW P504172.l1385f. Validate the entire
+    # lexical portion as before and preserve the original norm verbatim.
+    if "&&" not in sig and "$" in sig and sig.endswith(("[", "]")):
+        _split_top_level(sig.rsplit("$", 1)[0], "&&")
+        components = (sig,)
+    else:
+        components = _split_top_level(sig, "&&")
+    for raw in components:
         if not raw.startswith("@"):
             raise InvalidSignature(f"signature component lacks '@': {raw!r}")
         try:

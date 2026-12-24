@@ -409,3 +409,23 @@ annotations, metadata, or other upstream/derived data. Those retain the terms
 of their original sources. See [`LICENSE_SCOPE.md`](LICENSE_SCOPE.md) for the
 code/data boundary and the corpus documentation for source-specific attribution
 and licensing.
+
+### AEMW Amarna from the local snapshot
+
+With this package installed, run from the repository root into a fresh directory.
+
+```bash
+python -m oracc_tf build-project --project aemw/amarna --source-dir data/aemw/amarna --output builds/amarna
+```
+
+```python
+from pathlib import Path
+from oracc_tf.corpus import load_tf
+api = load_tf(Path("builds/amarna"))
+for (w,) in api.S.search("word lang=qca cf=ʿšr", silent="deep"):
+    print(api.F.document_key.v(w), api.F.source_id.v(w), api.F.form.v(w))
+```
+
+The pinned 2024-07-05 CC0 export includes 305 CDL editions. EA 24
+(P271214) is catalogue-only. Query `word lang=xhu` for actual Hurrian
+occurrences. This command uses local files even when a newer export exists.

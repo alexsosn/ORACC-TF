@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-11-18",
+  "updated": "2026-12-24",
   "documents": [
     {
       "id": "G-001",
@@ -382,131 +382,16 @@
       }
     },
     {
-      "id": "P-002.PH1",
-      "title": "Upstream config, lock, snapshot backfill",
-      "plan": "P-002",
-      "spec": "§Phase 1",
-      "priority": "P0",
-      "blocked_by": [
-        "P-002.PH0"
-      ],
-      "status": "todo",
-      "issue": 17,
-      "evidence_file": "docs/task-state/P-002.PH1.json"
-    },
-    {
-      "id": "P-002.PH2",
-      "title": "Discovery client",
-      "plan": "P-002",
-      "spec": "§Phase 2",
-      "priority": "P0",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-002.PH1"
-      ],
-      "status": "todo",
-      "issue": 18,
-      "evidence_file": "docs/task-state/P-002.PH2.json"
-    },
-    {
-      "id": "P-002.PH3",
-      "title": "Safe download and extraction",
-      "plan": "P-002",
-      "spec": "§Phase 3",
-      "priority": "P0",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-002.PH2"
-      ],
-      "status": "todo",
-      "issue": 19,
-      "evidence_file": "docs/task-state/P-002.PH3.json"
-    },
-    {
-      "id": "P-002.PH4",
-      "title": "Source diff",
-      "plan": "P-002",
-      "spec": "§Phase 4",
-      "priority": "P0",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-002.PH3",
-        "P-001.M6"
-      ],
-      "status": "todo",
-      "issue": 20,
-      "evidence_file": "docs/task-state/P-002.PH4.json"
-    },
-    {
-      "id": "P-002.PH5",
-      "title": "Gates",
-      "plan": "P-002",
-      "spec": "§Phase 5",
-      "priority": "P0",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-002.PH4"
-      ],
-      "status": "todo",
-      "issue": 21,
-      "evidence_file": "docs/task-state/P-002.PH5.json"
-    },
-    {
-      "id": "P-002.PH6",
-      "title": "Rebuild and validate",
-      "plan": "P-002",
-      "spec": "§Phase 6",
-      "priority": "P0",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-002.PH5"
-      ],
-      "status": "todo",
-      "issue": 22,
-      "evidence_file": "docs/task-state/P-002.PH6.json"
-    },
-    {
       "id": "P-002.PH7",
       "title": "Package and publish",
       "plan": "P-002",
       "spec": "§Phase 7",
       "priority": "P1",
       "blocked_by": [],
-      "completion_blocked_by": [
-        "P-002.PH6"
-      ],
-      "status": "todo",
+      "completion_blocked_by": [],
+      "status": "done",
       "issue": 23,
       "evidence_file": "docs/task-state/P-002.PH7.json"
-    },
-    {
-      "id": "P-002.PH8",
-      "title": "Workflows",
-      "plan": "P-002",
-      "spec": "§Phase 8",
-      "priority": "P1",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-002.PH7",
-        "P-002.PH9"
-      ],
-      "status": "todo",
-      "issue": 24,
-      "evidence_file": "docs/task-state/P-002.PH8.json"
-    },
-    {
-      "id": "P-002.PH9",
-      "title": "Tests incl. etcsri replay",
-      "plan": "P-002",
-      "spec": "§Phase 9",
-      "priority": "P0",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-002.PH5"
-      ],
-      "status": "todo",
-      "issue": 25,
-      "evidence_file": "docs/task-state/P-002.PH9.json"
     },
     {
       "id": "P-003.PH0",
@@ -579,21 +464,6 @@
       }
     },
     {
-      "id": "P-003.PH4",
-      "title": "Tutorial notebooks",
-      "plan": "P-003",
-      "spec": "§Phase 4",
-      "priority": "P2",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-003.PH1",
-        "P-001.M9"
-      ],
-      "status": "todo",
-      "issue": 30,
-      "evidence_file": "docs/task-state/P-003.PH4.json"
-    },
-    {
       "id": "P-003.PH5",
       "title": "Release furniture",
       "plan": "P-003",
@@ -603,7 +473,7 @@
       "completion_blocked_by": [
         "P-003.PH1"
       ],
-      "status": "todo",
+      "status": "done",
       "issue": 31,
       "evidence_file": "docs/task-state/P-003.PH5.json"
     },
@@ -663,146 +533,6 @@
       "status": "todo",
       "issue": 33,
       "evidence_file": "docs/task-state/ISSUE-33.json"
-    },
-    {
-      "id": "ISSUE-34",
-      "title": "Translation-source policy for future corpora",
-      "plan": "P-004",
-      "spec": "§ISSUE-34",
-      "priority": "P1",
-      "blocked_by": [],
-      "status": "todo",
-      "issue": 34,
-      "evidence_file": "docs/task-state/ISSUE-34.json"
-    },
-    {
-      "id": "ISSUE-35",
-      "title": "Tier-2 ORACC-TF corpus-wave research",
-      "plan": "P-004",
-      "spec": "§ISSUE-35",
-      "priority": "P2",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "ISSUE-34"
-      ],
-      "status": "todo",
-      "issue": 35,
-      "evidence_file": "docs/task-state/ISSUE-35.json"
-    },
-    {
-      "id": "ISSUE-36",
-      "title": "RINAP witnesses and alignment limits",
-      "plan": "P-004",
-      "spec": "§ISSUE-36",
-      "priority": "P2",
-      "blocked_by": [],
-      "status": "todo",
-      "issue": 36,
-      "evidence_file": "docs/task-state/ISSUE-36.json"
-    },
-    {
-      "id": "ISSUE-38",
-      "title": "Cross-check TEI translations against index-tra",
-      "plan": "P-004",
-      "spec": "§ISSUE-38",
-      "priority": "P2",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-001.M9"
-      ],
-      "status": "todo",
-      "issue": 38,
-      "evidence_file": "docs/task-state/ISSUE-38.json"
-    },
-    {
-      "id": "ISSUE-40",
-      "title": "QPN proper-name entity-layer research",
-      "plan": "P-004",
-      "spec": "§ISSUE-40",
-      "priority": "P2",
-      "blocked_by": [],
-      "status": "todo",
-      "issue": 40,
-      "evidence_file": "docs/task-state/ISSUE-40.json"
-    },
-    {
-      "id": "ISSUE-41",
-      "title": "Tier-3 small coherent corpus-wave evaluation",
-      "plan": "P-004",
-      "spec": "§ISSUE-41",
-      "priority": "P2",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "ISSUE-34"
-      ],
-      "status": "todo",
-      "issue": 41,
-      "evidence_file": "docs/task-state/ISSUE-41.json"
-    },
-    {
-      "id": "ISSUE-42",
-      "title": "Independent TEI translation-upstream discovery",
-      "plan": "P-004",
-      "spec": "§ISSUE-42",
-      "priority": "P0",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-002.PH1"
-      ],
-      "status": "todo",
-      "issue": 42,
-      "evidence_file": "docs/task-state/ISSUE-42.json"
-    },
-    {
-      "id": "ISSUE-44",
-      "title": "Reconcile legacy extraction with locked acquisition",
-      "plan": "P-004",
-      "spec": "§ISSUE-44",
-      "priority": "P1",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-002.PH1",
-        "P-002.PH3"
-      ],
-      "status": "todo",
-      "issue": 44,
-      "evidence_file": "docs/task-state/ISSUE-44.json"
-    },
-    {
-      "id": "ISSUE-46",
-      "title": "Audit translations from pinned TEI source state",
-      "plan": "P-004",
-      "spec": "§ISSUE-46",
-      "priority": "P2",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "P-001.M9"
-      ],
-      "status": "todo",
-      "issue": 46,
-      "evidence_file": "docs/task-state/ISSUE-46.json"
-    },
-    {
-      "id": "ISSUE-47",
-      "title": "Generated-statistics documentation policy",
-      "plan": "P-004",
-      "spec": "§ISSUE-47",
-      "priority": "P1",
-      "blocked_by": [],
-      "status": "todo",
-      "issue": 47,
-      "evidence_file": "docs/task-state/ISSUE-47.json"
-    },
-    {
-      "id": "ISSUE-58",
-      "title": "Source-faithful OBABAT TF conversion",
-      "plan": "P-004",
-      "spec": "§ISSUE-58",
-      "priority": "P1",
-      "blocked_by": [],
-      "status": "todo",
-      "issue": 58,
-      "evidence_file": "docs/task-state/ISSUE-58.json"
     },
     {
       "id": "ISSUE-69",
@@ -874,23 +604,6 @@
       "evidence_file": "docs/task-state/ISSUE-73.json"
     },
     {
-      "id": "ISSUE-74",
-      "title": "Generated app provenance and ORACC source links",
-      "plan": "P-004",
-      "spec": "§ISSUE-74",
-      "priority": "P1",
-      "blocked_by": [],
-      "completion_blocked_by": [
-        "ISSUE-69",
-        "ISSUE-70",
-        "ISSUE-71",
-        "ISSUE-73"
-      ],
-      "status": "todo",
-      "issue": 74,
-      "evidence_file": "docs/task-state/ISSUE-74.json"
-    },
-    {
       "id": "ISSUE-75",
       "title": "End-to-end Text-Fabric browser acceptance tests",
       "plan": "P-004",
@@ -901,10 +614,9 @@
         "ISSUE-70",
         "ISSUE-71",
         "ISSUE-72",
-        "ISSUE-73",
-        "ISSUE-74"
+        "ISSUE-73"
       ],
-      "status": "todo",
+      "status": "done",
       "issue": 75,
       "evidence_file": "docs/task-state/ISSUE-75.json"
     },
@@ -915,7 +627,7 @@
       "spec": "§ISSUE-78",
       "priority": "P0",
       "blocked_by": [],
-      "status": "todo",
+      "status": "done",
       "issue": 78,
       "evidence_file": "docs/task-state/ISSUE-78.json"
     },
@@ -955,7 +667,7 @@
         "ISSUE-71",
         "ISSUE-73"
       ],
-      "status": "todo",
+      "status": "done",
       "issue": 83,
       "evidence_file": "docs/task-state/ISSUE-83.json"
     },
@@ -1026,6 +738,74 @@
       "status": "todo",
       "issue": 201,
       "evidence_file": "docs/task-state/ISSUE-201.json"
+    },
+    {
+      "id": "ISSUE-188",
+      "title": "Readable native browser citations",
+      "plan": "P-004",
+      "spec": "§ISSUE-188",
+      "priority": "P2",
+      "blocked_by": [
+        "ISSUE-189"
+      ],
+      "status": "todo",
+      "issue": 188,
+      "evidence_file": "docs/task-state/ISSUE-188.json"
+    },
+    {
+      "id": "ISSUE-189",
+      "title": "First-use reader and ordinary search",
+      "plan": "P-004",
+      "spec": "§ISSUE-189",
+      "priority": "P0",
+      "blocked_by": [],
+      "status": "todo",
+      "issue": 189,
+      "evidence_file": "docs/task-state/ISSUE-189.json"
+    },
+    {
+      "id": "ISSUE-206",
+      "title": "Update Python runtime support",
+      "plan": "P-004",
+      "spec": "§ISSUE-206",
+      "priority": "P1",
+      "blocked_by": [],
+      "status": "todo",
+      "issue": 206,
+      "evidence_file": "docs/task-state/ISSUE-206.json"
+    },
+    {
+      "id": "ISSUE-207",
+      "title": "Versioned native corpus publisher",
+      "plan": "P-004",
+      "spec": "§ISSUE-207",
+      "priority": "P1",
+      "blocked_by": [],
+      "status": "todo",
+      "issue": 207,
+      "evidence_file": "docs/task-state/ISSUE-207.json"
+    },
+    {
+      "id": "ISSUE-208",
+      "title": "Research LAD integration",
+      "plan": "P-004",
+      "spec": "§ISSUE-208",
+      "priority": "P2",
+      "blocked_by": [],
+      "status": "todo",
+      "issue": 208,
+      "evidence_file": "docs/task-state/ISSUE-208.json"
+    },
+    {
+      "id": "ISSUE-210",
+      "title": "Research BALT and Achemenet coverage",
+      "plan": "P-004",
+      "spec": "§ISSUE-210",
+      "priority": "P2",
+      "blocked_by": [],
+      "status": "todo",
+      "issue": 210,
+      "evidence_file": "docs/task-state/ISSUE-210.json"
     }
   ],
   "selection_rule": "enumerate every claim/start-ready todo task by priority, reconcile each mapped GitHub issue/claim/PR with oracc_tf.coordination, post a lease claim, immediately re-read GitHub, and proceed only if that session owns the winning claim; completion_blocked_by gates finalization without suppressing explicitly permitted early research/design; losing sessions reselect unrelated ready work",
@@ -1036,5 +816,397 @@
     "a philological judgement is required",
     "a licence question arises",
     "acceptance criteria cannot be evaluated"
+  ],
+  "archived_tasks": [
+    {
+      "id": "P-002.PH1",
+      "title": "Upstream config, lock, snapshot backfill",
+      "plan": "P-002",
+      "spec": "§Phase 1",
+      "priority": "P0",
+      "blocked_by": [
+        "P-002.PH0"
+      ],
+      "status": "not_planned",
+      "issue": 17,
+      "evidence_file": "docs/task-state/P-002.PH1.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/17",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:08:35Z"
+      }
+    },
+    {
+      "id": "P-002.PH2",
+      "title": "Discovery client",
+      "plan": "P-002",
+      "spec": "§Phase 2",
+      "priority": "P0",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-002.PH1"
+      ],
+      "status": "not_planned",
+      "issue": 18,
+      "evidence_file": "docs/task-state/P-002.PH2.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/18",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:08:39Z"
+      }
+    },
+    {
+      "id": "P-002.PH3",
+      "title": "Safe download and extraction",
+      "plan": "P-002",
+      "spec": "§Phase 3",
+      "priority": "P0",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-002.PH2"
+      ],
+      "status": "not_planned",
+      "issue": 19,
+      "evidence_file": "docs/task-state/P-002.PH3.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/19",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:08:42Z"
+      }
+    },
+    {
+      "id": "P-002.PH4",
+      "title": "Source diff",
+      "plan": "P-002",
+      "spec": "§Phase 4",
+      "priority": "P0",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-002.PH3",
+        "P-001.M6"
+      ],
+      "status": "not_planned",
+      "issue": 20,
+      "evidence_file": "docs/task-state/P-002.PH4.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/20",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:08:45Z"
+      }
+    },
+    {
+      "id": "P-002.PH5",
+      "title": "Gates",
+      "plan": "P-002",
+      "spec": "§Phase 5",
+      "priority": "P0",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-002.PH4"
+      ],
+      "status": "not_planned",
+      "issue": 21,
+      "evidence_file": "docs/task-state/P-002.PH5.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/21",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:08:49Z"
+      }
+    },
+    {
+      "id": "P-002.PH6",
+      "title": "Rebuild and validate",
+      "plan": "P-002",
+      "spec": "§Phase 6",
+      "priority": "P0",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-002.PH5"
+      ],
+      "status": "not_planned",
+      "issue": 22,
+      "evidence_file": "docs/task-state/P-002.PH6.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/22",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:08:54Z"
+      }
+    },
+    {
+      "id": "P-002.PH8",
+      "title": "Workflows",
+      "plan": "P-002",
+      "spec": "§Phase 8",
+      "priority": "P1",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-002.PH7",
+        "P-002.PH9"
+      ],
+      "status": "not_planned",
+      "issue": 24,
+      "evidence_file": "docs/task-state/P-002.PH8.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/24",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:08:57Z"
+      }
+    },
+    {
+      "id": "P-002.PH9",
+      "title": "Tests incl. etcsri replay",
+      "plan": "P-002",
+      "spec": "§Phase 9",
+      "priority": "P0",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-002.PH5"
+      ],
+      "status": "not_planned",
+      "issue": 25,
+      "evidence_file": "docs/task-state/P-002.PH9.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/25",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:09:01Z"
+      }
+    },
+    {
+      "id": "P-003.PH4",
+      "title": "Tutorial notebooks",
+      "plan": "P-003",
+      "spec": "§Phase 4",
+      "priority": "P2",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-003.PH1",
+        "P-001.M9"
+      ],
+      "status": "not_planned",
+      "issue": 30,
+      "evidence_file": "docs/task-state/P-003.PH4.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/30",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:11:00Z"
+      }
+    },
+    {
+      "id": "ISSUE-34",
+      "title": "Translation-source policy for future corpora",
+      "plan": "P-004",
+      "spec": "§ISSUE-34",
+      "priority": "P1",
+      "blocked_by": [],
+      "status": "not_planned",
+      "issue": 34,
+      "evidence_file": "docs/task-state/ISSUE-34.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/34",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:11:15Z"
+      }
+    },
+    {
+      "id": "ISSUE-35",
+      "title": "Tier-2 ORACC-TF corpus-wave research",
+      "plan": "P-004",
+      "spec": "§ISSUE-35",
+      "priority": "P2",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "ISSUE-34"
+      ],
+      "status": "not_planned",
+      "issue": 35,
+      "evidence_file": "docs/task-state/ISSUE-35.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/35",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:11:18Z"
+      }
+    },
+    {
+      "id": "ISSUE-36",
+      "title": "RINAP witnesses and alignment limits",
+      "plan": "P-004",
+      "spec": "§ISSUE-36",
+      "priority": "P2",
+      "blocked_by": [],
+      "status": "not_planned",
+      "issue": 36,
+      "evidence_file": "docs/task-state/ISSUE-36.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/36",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:11:21Z"
+      }
+    },
+    {
+      "id": "ISSUE-38",
+      "title": "Cross-check TEI translations against index-tra",
+      "plan": "P-004",
+      "spec": "§ISSUE-38",
+      "priority": "P2",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-001.M9"
+      ],
+      "status": "not_planned",
+      "issue": 38,
+      "evidence_file": "docs/task-state/ISSUE-38.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/38",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:11:25Z"
+      }
+    },
+    {
+      "id": "ISSUE-40",
+      "title": "QPN proper-name entity-layer research",
+      "plan": "P-004",
+      "spec": "§ISSUE-40",
+      "priority": "P2",
+      "blocked_by": [],
+      "status": "not_planned",
+      "issue": 40,
+      "evidence_file": "docs/task-state/ISSUE-40.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/40",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:11:31Z"
+      }
+    },
+    {
+      "id": "ISSUE-41",
+      "title": "Tier-3 small coherent corpus-wave evaluation",
+      "plan": "P-004",
+      "spec": "§ISSUE-41",
+      "priority": "P2",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "ISSUE-34"
+      ],
+      "status": "not_planned",
+      "issue": 41,
+      "evidence_file": "docs/task-state/ISSUE-41.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/41",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:11:37Z"
+      }
+    },
+    {
+      "id": "ISSUE-42",
+      "title": "Independent TEI translation-upstream discovery",
+      "plan": "P-004",
+      "spec": "§ISSUE-42",
+      "priority": "P0",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-002.PH1"
+      ],
+      "status": "not_planned",
+      "issue": 42,
+      "evidence_file": "docs/task-state/ISSUE-42.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/42",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:09:08Z"
+      }
+    },
+    {
+      "id": "ISSUE-44",
+      "title": "Reconcile legacy extraction with locked acquisition",
+      "plan": "P-004",
+      "spec": "§ISSUE-44",
+      "priority": "P1",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-002.PH1",
+        "P-002.PH3"
+      ],
+      "status": "not_planned",
+      "issue": 44,
+      "evidence_file": "docs/task-state/ISSUE-44.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/44",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:10:00Z"
+      }
+    },
+    {
+      "id": "ISSUE-46",
+      "title": "Audit translations from pinned TEI source state",
+      "plan": "P-004",
+      "spec": "§ISSUE-46",
+      "priority": "P2",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "P-001.M9"
+      ],
+      "status": "not_planned",
+      "issue": 46,
+      "evidence_file": "docs/task-state/ISSUE-46.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/46",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:11:41Z"
+      }
+    },
+    {
+      "id": "ISSUE-47",
+      "title": "Generated-statistics documentation policy",
+      "plan": "P-004",
+      "spec": "§ISSUE-47",
+      "priority": "P1",
+      "blocked_by": [],
+      "status": "not_planned",
+      "issue": 47,
+      "evidence_file": "docs/task-state/ISSUE-47.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/47",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:10:06Z"
+      }
+    },
+    {
+      "id": "ISSUE-58",
+      "title": "Source-faithful OBABAT TF conversion",
+      "plan": "P-004",
+      "spec": "§ISSUE-58",
+      "priority": "P1",
+      "blocked_by": [],
+      "status": "not_planned",
+      "issue": 58,
+      "evidence_file": "docs/task-state/ISSUE-58.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/58",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:11:46Z"
+      }
+    },
+    {
+      "id": "ISSUE-74",
+      "title": "Generated app provenance and ORACC source links",
+      "plan": "P-004",
+      "spec": "§ISSUE-74",
+      "priority": "P1",
+      "blocked_by": [],
+      "completion_blocked_by": [
+        "ISSUE-69",
+        "ISSUE-70",
+        "ISSUE-71",
+        "ISSUE-73"
+      ],
+      "status": "not_planned",
+      "issue": 74,
+      "evidence_file": "docs/task-state/ISSUE-74.json",
+      "closure": {
+        "issue": "https://github.com/alexsosn/ORACC-TF/issues/74",
+        "state_reason": "not_planned",
+        "closed_at": "2026-09-10T22:10:23Z"
+      }
+    }
   ]
 }

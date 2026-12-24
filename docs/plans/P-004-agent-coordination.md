@@ -247,4 +247,23 @@ DCCLT Ebla native lexical corpus — GitHub #200. Follow the source-specific iss
 ### ISSUE-201
 TCMA native Middle Assyrian archives — GitHub #201. Follow the source-specific issue acceptance criteria, reusing the current loader, graph and installed converter. Do not make optional public data ZIPs or a new browser prerequisite for a tested code-only converter release.
 
+### ISSUE-188
+Readable native browser citations — GitHub #188.
+
+### ISSUE-189
+First-use reader and ordinary search — GitHub #189.
+
+### ISSUE-206
+Update Python runtime support — GitHub #206.
+
+### ISSUE-207
+Versioned native corpus publisher — GitHub #207.
+
+### ISSUE-208
+Research LAD integration — GitHub #208.
+
+### ISSUE-210
+Research BALT and Achemenet coverage — GitHub #210.
+
 When one of these workstreams gains a dedicated normative R/P document, move its registry task to that document without changing the task id or GitHub issue mapping unless an explicit migration says otherwise. When an issue closes, reconcile registry status/evidence in the same merge window so closed work cannot remain falsely selectable.
+The registry retains issues closed as not planned in archived_tasks. They are outside the executable queue and do not count as completed work.

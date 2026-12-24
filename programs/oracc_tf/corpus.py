@@ -26,6 +26,7 @@ from tf.fabric import Fabric
 
 from . import (
     TF_VERSION,
+    alphabetic,
     feature_descriptions,
     lexemes,
     loader,
@@ -283,6 +284,8 @@ class _Graph:
 
         node_features: dict[str, dict[int, str | int]] = {"otype": otype}
         all_names = set(self.slot_features) | set(self.node_features)
+        if "ugaritic" not in all_names:
+            all_names.discard("unicode_display")
         for name in all_names:
             data: dict[int, str | int] = {}
             data.update(self.slot_features.get(name, {}))
@@ -350,6 +353,11 @@ class _Graph:
                 "description": feature_descriptions.require("oslots"),
             },
         }
+        if "ugaritic" in node_features:
+            formats = meta_data["otext"]
+            formats["fmt:text-source-full"] = formats["fmt:text-orig-full"]
+            formats["fmt:text-orig-full"] = "word#{unicode_display}"
+            formats["fmt:text-orig-unicode"] = "word#{unicode_display}"
         int_features = {"catalogue_present", "lemmaknown", "populated", "synthetic", "translation_rows"}
         for name in set(node_features) - {"otype"}:
             meta_data[name] = {
@@ -806,6 +814,14 @@ def build_tf(
                 lemmaknown=word.lemmaknown,
                 gdl_json=_source_gdl(word),
             )
+            if (word.lang or "").endswith("-040"):
+                reading = alphabetic.render(word.frag or word.form or "")
+                graph.feature(word_node, ugaritic=reading, unicode_display=reading + " ")
+            elif word.signs:
+                # Match the sign format even in mixed-language lines.
+                glyphs = "".join(s.value["utf8"] for s in word.signs
+                                 if isinstance(s.value.get("utf8"), str))
+                graph.feature(word_node, unicode_display=glyphs + " ")
             if preserve_source_word:
                 # Opt-in lossless ORACC record; never changes released 1.0 defaults.
                 graph.feature(word_node, word_json=_json(word.source))

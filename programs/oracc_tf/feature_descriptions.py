@@ -22,6 +22,8 @@ DESCRIPTIONS: dict[str, str] = {
     "ref": "Source reference string preserved from ORACC.",
     "label": "Source section label preserved from ORACC.",
     "src_path": "Source GDL path of this sign within the ORACC word structure.",
+    "ugaritic": "Derived Unicode display of alphabetic -040 words from frag (form if absent), retaining editorial marks.",
+    "unicode_display": "Mixed-script word display: derived alphabetic reading or source GDL Unicode with original spacing.",
     # Sign/GDL layer
     "utf8": "Unicode cuneiform string supplied by ORACC for this sign, when available.",
     "readingu": "Compatibility alias for the ORACC Unicode cuneiform sign string in utf8.",
